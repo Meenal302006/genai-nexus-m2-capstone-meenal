@@ -28,14 +28,24 @@ class DocumentRetriever:
             self.vectors
         )[0]
 
-        ranked_indices = scores.argsort()[::-1][:top_k]
-
         results = []
 
-        for index in ranked_indices:
-            if scores[index] > 0:
+        for index, score in enumerate(scores):
+            if score > 0:
                 result = self.chunks[index].copy()
-                result["score"] = float(scores[index])
+                result["score"] = float(score)
+
+                # Give priority to newer circulars
+                doc_name = result["doc"]
+
+                if "circular" in doc_name.lower():
+                    result["score"] += 0.15
+
                 results.append(result)
 
-        return results
+        results.sort(
+            key=lambda item: item["score"],
+            reverse=True
+        )
+
+        return results[:top_k]
