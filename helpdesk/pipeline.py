@@ -83,6 +83,12 @@ Rules:
    assume that all older clauses are cancelled.
 6. Write the answer in simple, clear language.
 7. Select only the document sections that support your answer.
+8. If the student asks whether a specific request, such as
+   attendance condonation, will definitely be approved,
+   return "I don't know" unless the documents explicitly
+   confirm that student's approval.
+9. Do not treat eligibility conditions as proof of approval.
+   Explaining how to apply is not the same as confirming approval.
 
 Return valid JSON with exactly these keys:
 - answer: a plain-language answer
