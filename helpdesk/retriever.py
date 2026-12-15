@@ -11,7 +11,9 @@ class DocumentRetriever:
 
         self.vectorizer = TfidfVectorizer(
             lowercase=True,
-            ngram_range=(1, 2)
+            ngram_range=(1, 2),
+            sublinear_tf=True,
+            stop_words="english"
         )
 
         self.chunk_texts = [chunk["text"] for chunk in chunks]
@@ -20,10 +22,11 @@ class DocumentRetriever:
     def search(self, question, top_k=3):
         question_vector = self.vectorizer.transform([question])
         scores = cosine_similarity(question_vector, self.vectors)[0]
+        question_lower = question.lower()
 
         clause_match = re.search(
             r"\b(?:clause\s*)?(\d+\.\d+)\b",
-            question.lower()
+            question_lower
         )
 
         requested_clause = (
@@ -44,10 +47,33 @@ class DocumentRetriever:
                 )
 
                 if re.search(clause_pattern, result["text"]):
-                    result["score"] += 1.0
+                    result["score"] += 2.0
 
-            if "circular" in result["doc"].lower():
-                result["score"] += 0.15
+            route_terms = (
+                (
+                    ("attendance", "condonation", "end-semester exam", "end semester exam"),
+                    ("circular_ac-07",)
+                ),
+                (
+                    ("photocopy", "answer script", "examination session", "exam session",
+                     "forenoon", "afternoon"),
+                    ("circular_ex-03",)
+                ),
+                (
+                    ("credits", "degree", "cgpa", "percentage", "clause"),
+                    ("academic_regulations",)
+                ),
+                (
+                    ("refund", "withdraw", "tuition", "late fee", "days after", "fees"),
+                    ("fee_and_refund",)
+                )
+            )
+
+            for terms, document_fragments in route_terms:
+                if any(term in question_lower for term in terms):
+                    doc_lower = result["doc"].lower()
+                    if any(fragment in doc_lower for fragment in document_fragments):
+                        result["score"] += 0.8
 
             if result["score"] > 0:
                 results.append(result)
