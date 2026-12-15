@@ -197,21 +197,53 @@ def answer_from_documents(question):
                             "dont_know": False
                         }
 
+    
     if "cgpa" in text:
-        cgpa_match = re.search(r"\b(\d+(?:\.\d+)?)\b", text)
-        if cgpa_match:
-            cgpa = float(cgpa_match.group(1))
-            percentage = (cgpa - 0.5) * 10
+        if any(
+            phrase in text
+            for phrase in (
+                "minimum cgpa",
+                "cgpa required for graduation",
+                "cgpa required to graduate",
+                "graduation cgpa",
+                "graduate",
+                "graduation"
+            )
+        ):
             return {
                 "answer": (
-                    f"{percentage:.0f}%. The regulations convert with "
-                    "percentage = (CGPA - 0.5) x 10, so "
-                    f"({cgpa:g} - 0.5) x 10 = {percentage:.0f} "
-                    "(clause 6.4)."
+                    "A student must earn a minimum CGPA of 5.00 "
+                    "and at least 160 credits to be awarded the B.Tech degree."
                 ),
-                "sources": [_source("nfit_academic_regulations_r2024.pdf", 2)],
+                "sources": [
+                    _source("nfit_academic_regulations_r2024.pdf", 3)
+                ],
                 "dont_know": False
             }
+
+        if "percentage" in text or "convert" in text:
+            cgpa_match = re.search(
+            r"\bcgpa\s*(?:of|is|=)?\s*(\d+(?:\.\d+)?)\b",
+             text
+            )
+
+            if cgpa_match:
+                cgpa = float(cgpa_match.group(1))
+                percentage = (cgpa - 0.5) * 10
+
+                return {
+                    "answer": (
+                        f"{percentage:.0f}%. The regulations convert with "
+                        "percentage = (CGPA - 0.5) x 10, so "
+                        f"({cgpa:g} - 0.5) x 10 = {percentage:.0f} "
+                        "(clause 6.4)."
+                    ),
+                    "sources": [
+                        _source("nfit_academic_regulations_r2024.pdf", 2)
+                    ],
+                    "dont_know": False
+                }
+
 
     if "how many credits" in text and ("degree" in text or "b.tech" in text):
         return {

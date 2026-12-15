@@ -60,7 +60,7 @@ class DocumentRetriever:
                     ("circular_ex-03",)
                 ),
                 (
-                    ("credits", "degree", "cgpa", "percentage", "clause"),
+                    ("credits", "degree", "cgpa"),
                     ("academic_regulations",)
                 ),
                 (
@@ -73,7 +73,7 @@ class DocumentRetriever:
                 if any(term in question_lower for term in terms):
                     doc_lower = result["doc"].lower()
                     if any(fragment in doc_lower for fragment in document_fragments):
-                        result["score"] += 0.8
+                        result["score"] += 1.2
 
             if result["score"] > 0:
                 results.append(result)
