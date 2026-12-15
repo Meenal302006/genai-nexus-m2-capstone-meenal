@@ -18,4 +18,4 @@ for result in results:
     print("\nDocument:", result["doc"])
     print("Page:", result["page"])
     print("Score:", round(result["score"], 3))
-    print("Text:", result["text"][:500])
+    print("Text:", result["text"])

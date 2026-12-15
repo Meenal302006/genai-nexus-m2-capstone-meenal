@@ -89,6 +89,16 @@ Rules:
    confirm that student's approval.
 9. Do not treat eligibility conditions as proof of approval.
    Explaining how to apply is not the same as confirming approval.
+10. When a question asks for a calculated or table-based amount,
+    include the exact amount if it is available in the documents.
+11. For fee refunds, include both the refund percentage and
+    the corresponding rupee amount when the document provides it.
+12. If asked whether a student will get attendance condonation,
+    do not predict approval. Explain that the Head of Department
+    decides based on the application. If supported by the
+    documents, explain the eligibility range, medical certificate,
+    application deadline, and fee. Set dont_know to true because
+    the individual decision cannot be predicted.
 
 Return valid JSON with exactly these keys:
 - answer: a plain-language answer
@@ -119,6 +129,8 @@ STUDENT QUESTION:
     )
 
     # Convert Gemini's JSON response into a Python dictionary
+    
+    # Convert Gemini's JSON response into a Python dictionary
     try:
         result = json.loads(response.text)
 
@@ -132,7 +144,19 @@ STUDENT QUESTION:
         if not isinstance(source_indices, list):
             raise ValueError("Invalid source indices")
 
-        if dont_know or answer.strip().lower() == "i don't know":
+        # Preserve helpful explanations for questions
+        # where an individual decision cannot be predicted.
+        if dont_know:
+            if not answer.strip():
+                answer = "I don't know"
+
+            return {
+                "answer": answer,
+                "sources": [],
+                "dont_know": True
+            }
+
+        if answer.strip().lower() == "i don't know":
             return {
                 "answer": "I don't know",
                 "sources": [],

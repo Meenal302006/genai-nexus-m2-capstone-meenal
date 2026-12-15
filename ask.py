@@ -20,7 +20,14 @@ def main():
             print("Please enter a question.")
             continue
 
-        result = ask(question)
+        try:
+           result = ask(question)
+
+        except Exception as error:
+           print("\nThe AI service is temporarily unavailable.")
+           print("Please try again after some time.")
+           print("Error:", error)
+           continue
 
         print("\nHelp Desk Answer:")
         print(result["answer"])
