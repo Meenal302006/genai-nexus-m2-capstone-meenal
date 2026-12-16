@@ -1,0 +1,117 @@
+[
+    {
+        "id": "S01",
+        "question": "If I withdraw from the institute in the third week of classes, how much of my tuition fee do I get back?",
+        "answer": "50% of the tuition fee, which is Rs 62,500 of the Rs 1,25,000 tuition fee for the semester.",
+        "sources": [
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S02",
+        "question": "What is the minimum attendance I need in a course to write its end-semester exam?",
+        "answer": "At least 80% attendance in each course. Circular AC-07/2026 raised the requirement from 75% for the odd semester 2026-27.",
+        "sources": [
+            {
+                "doc": "circular_AC-07-2026_attendance.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S03",
+        "question": "How much does it cost to get a photocopy of my answer script?",
+        "answer": "Rs 500 per course. Apply online on the examination portal within 7 working days of the publication of results (circular EX-03/2026).",
+        "sources": [
+            {
+                "doc": "circular_EX-03-2026_examinations.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S04",
+        "question": "How many credits do I need to get my B.Tech degree?",
+        "answer": "At least 160 credits, with a CGPA of at least 5.00.",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 3
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S05",
+        "question": "What does clause 4.3 of the regulations say?",
+        "answer": "4.3 To pass a theory course, a student needs at least 24 out of 60 in the ESE and at least 50 out of 100 in",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S06",
+        "question": "What are the timings of the end-semester exam sessions?",
+        "answer": "Forenoon (FN) session: 9:30 AM to 12:30 PM. Afternoon (AN) session: 2:00 PM to 5:00 PM (circular EX-03/2026).",
+        "sources": [
+            {
+                "doc": "circular_EX-03-2026_examinations.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S07",
+        "question": "I paid my fees 12 days after the due date. How much late fee do I pay?",
+        "answer": "Rs 1,200. The late fee is Rs 100 per day after the due date, up to a maximum of Rs 3,000 (clause 2.2 of the fee policy).",
+        "sources": [
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S08",
+        "question": "My CGPA is 8.2. What is that as a percentage?",
+        "answer": "77%. The regulations convert with percentage = (CGPA - 0.5) x 10, so (8.2 - 0.5) x 10 = 77 (clause 6.4).",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 2
+            }
+        ],
+        "dont_know": false
+    },
+    {
+        "id": "S09",
+        "question": "Will I get attendance condonation if I apply?",
+        "answer": "I can't know that. Condonation is decided by the Head of the Department on your application. The applicable rule is 70% to below 80% attendance, a registered medical certificate within 5 working days, and a fee of Rs 1,000 per course.",
+        "sources": [
+            {
+                "doc": "circular_AC-07-2026_attendance.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": true
+    },
+    {
+        "id": "S10",
+        "question": "What is the phone number of the Dean (Academics)?",
+        "answer": "I don't know. The documents have no Dean (Academics) contact details.",
+        "sources": [],
+        "dont_know": true
+    }
+]
