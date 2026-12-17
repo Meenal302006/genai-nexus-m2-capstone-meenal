@@ -130,6 +130,3 @@ Evaluation results and experiments are documented in `eval/experiments.md`.
 - The system should decline questions when supporting evidence cannot be found.
 - Gemini API availability and usage limits may affect answer generation.
 
-## Project Status
-
-Development and evaluation in progress.
